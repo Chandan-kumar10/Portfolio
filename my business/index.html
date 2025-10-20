@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Chandan Kumar - C-Square Web</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="images/favicon.png">
+
+<style>
+:root{
+  --primary:#6a11cb;
+  --secondary:#2575fc;
+  --bg:#f0f2f5;
+  --dark-bg:#111;
+  --text:#222;
+  --dark-text:#eee;
+  --card-bg:#fff;
+  --dark-card-bg:#1b1b1b;
+  --hover:#ff4e50;
+  --accent:#ff416c;
+  --transition:.3s ease;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+body{background:var(--bg);color:var(--text);scroll-behavior:smooth;transition:all var(--transition);}
+body.dark{background:var(--dark-bg);color:var(--dark-text);}
+a{text-decoration:none;color:inherit;}
+header{display:flex;justify-content:space-between;align-items:center;padding:15px 50px;background:linear-gradient(90deg,var(--primary),var(--secondary));position:sticky;top:0;z-index:999;}
+header .logo{font-weight:700;font-size:24px;color:#fff;}
+header nav a{margin:0 10px;color:#fff;font-weight:500;position:relative;}
+header nav a.active-link::after{content:"";position:absolute;bottom:-5px;left:0;width:100%;height:2px;background:#fff;border-radius:2px;}
+header .header-actions{display:flex;align-items:center;}
+header button{margin-left:15px;padding:8px 15px;border:none;border-radius:5px;cursor:pointer;background:#fff;color:var(--primary);font-weight:600;transition:all var(--transition);}
+header button:hover{background:var(--hover);color:#fff;}
+
+/* Trusted Slider */
+.trusted-slider{overflow:hidden;background:linear-gradient(90deg,var(--primary),var(--secondary));color:#fff;padding:10px 0;margin-top:-5px;}
+.trusted-slider p{display:inline-block;white-space:nowrap;font-weight:600;animation:scroll 15s linear infinite;}
+@keyframes scroll{0%{transform:translateX(100%);}100%{transform:translateX(-100%);}}
+
+/* Hero */
+.hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:80px 50px;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;}
+.hero-left{flex:1;font-size:32px;font-weight:700;margin-bottom:20px;line-height:1.2;}
+.hero-right{flex:1;min-width:300px;}
+.hero-right p{margin-bottom:15px;font-size:16px;font-weight:500;}
+.hero-right ul{margin-left:20px;margin-bottom:15px;}
+.hero-right li{margin-bottom:8px;}
+.hero .btn{padding:12px 25px;border:none;border-radius:5px;background:#fff;color:var(--primary);font-weight:600;cursor:pointer;transition:all var(--transition);}
+.hero .btn:hover{background:var(--hover);color:#fff;transform:translateY(-3px);}
+
+/* Section Titles */
+section{padding:70px 50px;}
+section h2{text-align:center;margin-bottom:40px;font-size:32px;position:relative;display:inline-block;font-weight:700;}
+section h2::after{content:"";width:60px;height:3px;background:var(--primary);display:block;margin:10px auto 0;border-radius:2px;}
+
+/* About Section */
+#about .content{max-width:1200px;margin:0 auto;text-align:center;}
+#about p{margin-bottom:15px;font-size:18px;line-height:1.8;font-weight:500;}
+#about .values{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;margin-top:30px;}
+#about .value-card{background:var(--card-bg);color:var(--text);flex:1 1 250px;padding:25px;border-radius:15px;box-shadow:0 10px 30px rgba(0,0,0,0.08);transition:all var(--transition);}
+body.dark #about .value-card{background:var(--dark-card-bg);color:var(--dark-text);}
+#about .value-card:hover{transform:translateY(-10px);box-shadow:0 15px 35px rgba(0,0,0,0.15);}
+
+/* Pricing Table */
+.pricing-table table{width:100%;border-collapse:collapse;margin-top:30px;font-size:16px;}
+.pricing-table th, .pricing-table td{border:1px solid #ddd;padding:20px;text-align:center;transition:all var(--transition);}
+body.dark .pricing-table th, body.dark .pricing-table td{border-color:#444;color:#eee;}
+.pricing-table th{background:linear-gradient(90deg,var(--primary),var(--secondary));color:#fff;font-size:18px;}
+body.dark .pricing-table th{background:linear-gradient(90deg,var(--primary),var(--secondary));color:#fff;}
+.pricing-table tr:hover{background:var(--hover);color:#fff;transform:scale(1.02);}
+
+/* Services */
+.services-container{display:flex;flex-wrap:wrap;gap:25px;justify-content:center;}
+.service-card{flex:1 1 250px;background:var(--card-bg);padding:25px;border-radius:15px;box-shadow:0 10px 30px rgba(0,0,0,0.08);transition:all var(--transition);text-align:center;}
+body.dark .service-card{background:var(--dark-card-bg);color:#eee;}
+.service-card:hover{transform:translateY(-10px);box-shadow:0 15px 35px rgba(0,0,0,0.15);}
+.service-card .tag{display:inline-block;margin-top:10px;background:var(--accent);color:#fff;padding:6px 12px;border-radius:6px;font-size:13px;}
+
+/* Stats Section */
+.stats-section{background:linear-gradient(135deg,var(--secondary),var(--primary));color:#fff;padding:70px 50px;}
+.stats-container{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;}
+.stat-box{flex:1 1 220px;background:rgba(255,255,255,0.15);border-radius:15px;padding:25px;text-align:center;transition:all var(--transition);}
+.stat-box:hover{transform:translateY(-10px);background:rgba(255,255,255,0.25);}
+.stat-number{font-size:38px;font-weight:700;margin-bottom:10px;}
+
+/* Portfolio */
+#portfolio .portfolio-wrapper{max-width:1200px;margin:0 auto;}
+.portfolio-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px;}
+.portfolio-item{background:var(--card-bg);border-radius:15px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,0.08);transition:all var(--transition);}
+body.dark .portfolio-item{background:var(--dark-card-bg);color:#eee;}
+.portfolio-item:hover{transform:translateY(-10px);box-shadow:0 15px 35px rgba(0,0,0,0.15);}
+.portfolio-item img{width:100%;height:180px;object-fit:cover;transition:transform var(--transition);}
+.portfolio-item:hover img{transform:scale(1.05);}
+.proj-info{padding:20px;text-align:center;font-weight:500;}
+.project-tags{margin-top:10px;}
+.project-tag{display:inline-block;margin:5px 5px 0 0;padding:5px 10px;background:var(--accent);color:#fff;border-radius:6px;font-size:13px;}
+
+/* Why Choose Us */
+.why-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}
+.why-card{background:var(--card-bg);padding:25px;border-radius:15px;box-shadow:0 10px 30px rgba(0,0,0,0.08);transition:all var(--transition);text-align:center;}
+body.dark .why-card{background:var(--dark-card-bg);color:#eee;}
+.why-card:hover{transform:translateY(-10px);box-shadow:0 15px 35px rgba(0,0,0,0.15);}
+
+/* Testimonials */
+.testimonial-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px;justify-content:center;}
+.testimonial-card{flex:1 1 250px;background:var(--card-bg);padding:25px;border-radius:15px;box-shadow:0 10px 30px rgba(0,0,0,0.08);opacity:0;transform:translateY(50px);transition:all 0.8s ease;text-align:center;}
+body.dark .testimonial-card{background:var(--dark-card-bg);color:#eee;}
+.testimonial-card.visible{opacity:1;transform:translateY(0);}
+.testimonial-card img{width:60px;height:60px;border-radius:50%;margin-bottom:15px;object-fit:cover;}
+
+/* FAQ */
+.faq-container{max-width:900px;margin:0 auto;}
+.faq-item{background:var(--card-bg);padding:20px;margin-bottom:12px;border-radius:12px;cursor:pointer;transition:all var(--transition);}
+body.dark .faq-item{background:var(--dark-card-bg);color:#eee;}
+.faq-item p{max-height:0;overflow:hidden;transition:max-height 0.3s ease, padding 0.3s ease;}
+.faq-item.active p{max-height:200px;padding-top:10px;}
+.faq-item:hover{transform:translateY(-5px);box-shadow:0 8px 20px rgba(0,0,0,0.1);}
+
+/* Booking Form */
+#booking .booking-form{max-width:700px;margin:0 auto;display:flex;flex-direction:column;gap:15px;}
+#booking .booking-form input,#booking .booking-form textarea,#booking .booking-form select{padding:12px;border-radius:10px;border:1px solid #ddd;transition:all var(--transition);background:var(--card-bg);color:var(--text);}
+body.dark #booking .booking-form input, body.dark #booking .booking-form textarea, body.dark #booking .booking-form select{background:var(--dark-card-bg);color:#eee;border:1px solid #444;}
+#booking .booking-form input:focus,#booking .booking-form textarea:focus,#booking .booking-form select:focus{border-color:var(--primary);outline:none;}
+#booking .booking-form button{padding:12px;border:none;border-radius:10px;background:var(--primary);color:#fff;font-weight:600;cursor:pointer;transition:all var(--transition);}
+#booking .booking-form button:hover{background:var(--hover);}
+
+/* Contact Form */
+.contact-form{max-width:700px;margin:0 auto;display:flex;flex-direction:column;gap:12px;}
+.contact-form input,.contact-form textarea{padding:12px;border-radius:10px;border:1px solid #ddd;transition:all var(--transition);background:var(--card-bg);color:var(--text);}
+body.dark .contact-form input, body.dark .contact-form textarea{background:var(--dark-card-bg);color:#eee;border:1px solid #444;}
+.contact-form input:focus,.contact-form textarea:focus{border-color:var(--primary);outline:none;}
+.contact-form button{padding:12px;border:none;border-radius:10px;background:var(--primary);color:#fff;font-weight:600;cursor:pointer;transition:all var(--transition);}
+.contact-form button:hover{background:var(--hover);}
+
+/* Footer */
+footer{text-align:center;padding:30px;background:linear-gradient(90deg,var(--primary),var(--secondary));color:#fff;}
+footer .footer-socials a{margin:0 8px;color:#fff;transition:all var(--transition);}
+footer .footer-socials a:hover{color:#222;}
+
+
+/* ========== Base Header Styles ========== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  background-color: #111;
+  color: white;
+  flex-wrap: wrap;
+  box-sizing: border-box;
+  width: 100%;
+  position: relative;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  transition: all 0.3s ease;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: #0ff;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.header-actions button {
+  margin-left: 10px;
+  padding: 6px 14px;
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  background-color: #0ff;
+  color: #111;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.header-actions button:hover {
+  background-color: #00bcd4;
+}
+
+/* ========== Hamburger Menu ========== */
+.hamburger {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* ========== Responsive Design ========== */
+@media (max-width: 1024px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: flex-end;
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hamburger {
+    display: block;
+    position: absolute;
+    right: 20px;
+    top: 15px;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    width: 100%;
+    display: none; /* hidden initially */
+    gap: 15px;
+    margin-top: 60px;
+    text-align: center;
+    background: #111;
+    padding: 15px 0;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: center;
+    margin-top: 10px;
+  }
+}
+
+/* ========== Prevent layout shift & overflow ========== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden; /* prevents horizontal scroll */
+  font-family: "Poppins", sans-serif;
+}
+
+</style>
+</head>
+<body>
+
+  
+
+<header>
+  <div class="logo">C-Square Web</div>
+
+  <!-- Hamburger for mobile -->
+  <div class="hamburger">&#9776;</div>
+
+  <nav class="nav-links">
+    <a href="#about" class="active-link">About</a>
+    <a href="#services">Services</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#why">Why Us</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#faq">FAQ</a>
+    <a href="#booking">Booking</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="header-actions">
+    <button id="themeToggle">🌓</button>
+    <button onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Now</button>
+  </div>
+</header>
+
+
+
+
+<!-- Trusted Marquee -->
+<div class="trusted-slider">
+  <p style="color: #ece505;">Trusted by 50+ Local Businesses & Startups — Quality Work, Timely Delivery, 100% Satisfaction Guaranteed</p>
+</div>
+
+<section class="hero" id="home">
+  <div class="hero-left">
+    <h1>💻 <span>C-Square Web</span></h1>
+    <h2>Transforming Local Businesses into Digital Brands 🚀</h2>
+  </div>
+
+  <div class="hero-right">
+    <p>
+      👋 Hi, I’m <strong>Chandan Kumar</strong> — a web developer who helps
+      <strong>local shops, startups, and entrepreneurs</strong> stand out online with stunning,
+      high-performing websites that convert visitors into customers.
+    </p>
+
+   <ul class="hero-services">
+  <li>🌐 <strong>Custom & Responsive Websites</strong> — built to look perfect on every device.</li>
+  <li>🛍️ <strong>E-Commerce & SEO Solutions</strong> — attract more visitors and boost your sales.</li>
+  <li>📈 <strong>Marketing & Growth Strategy</strong> — turn your online presence into real results.</li>
+</ul>
+
+    <button class="btn" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">
+      💡 Let’s Build Something Great
+    </button>
+  </div>
+</section>
+
+
+<section id="about">
+  <h2>About Me</h2>
+  <div class="content">
+    <p>Hello! I’m <strong>Chandan Kumar</strong>, founder of <strong>C-Square Web</strong>. I help businesses <span class="highlight">shine online</span> with modern, professional websites that <span class="highlight">convert visitors into clients</span>.</p>
+    
+    <div class="values">
+      <div class="value-card">
+        <h4>🤝 Trust</h4>
+        <p>Transparent work & clear timelines that you can rely on.</p>
+      </div>
+      <div class="value-card">
+        <h4>💼 Professionalism</h4>
+        <p>Design & code reflecting your brand’s identity perfectly.</p>
+      </div>
+      <div class="value-card">
+        <h4>⏰ Timely Delivery</h4>
+        <p>Projects delivered on schedule, no delays, guaranteed.</p>
+      </div>
+      <div class="value-card">
+        <h4>🛠 Support</h4>
+        <p>Post-launch updates & maintenance to keep your site running smoothly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+
+
+  
+  
+/* About Section Enhancements */
+#about .content {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+#about p {
+  margin-bottom: 25px;
+  font-size: 18px;
+  line-height: 1.8;
+  font-weight: 500;
+}
+#about .highlight {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+#about .values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+#about .value-card {
+  background: var(--card-bg);
+  color: var(--text);
+  flex: 1 1 250px;
+  padding: 30px 25px;
+  border-radius: 15px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+body.dark #about .value-card {
+  background: var(--dark-card-bg);
+  color: var(--dark-text);
+}
+#about .value-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.15);
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #ffffff;
+}
+#about .value-card h4 {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+#about .value-card p {
+  font-size: 16px;
+}
+
+
+
+
+</style>
+
+<div class="trusted-table">
+  <table>
+    <thead>
+      <tr>
+        <th>Feature</th>
+        <th>What It Means</th>
+        <th>Why It Matters</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>50+ Clients Served</td>
+        <td>Local businesses & startups</td>
+        <td>Proven experience and reliability</td>
+      </tr>
+      <tr>
+        <td>40+ Projects Completed</td>
+        <td>Websites, E-commerce, Branding</td>
+        <td>Ability to handle diverse requirements</td>
+      </tr>
+      <tr>
+        <td>On-Time Delivery</td>
+        <td>Projects completed within deadlines</td>
+        <td>Clients can trust project schedules</td>
+      </tr>
+      <tr>
+        <td>3 Months Free Support</td>
+        <td>Post-launch updates & fixes</td>
+        <td>Peace of mind after delivery</td>
+      </tr>
+      <tr>
+        <td>Secure Websites</td>
+        <td>SSL & HTTPS enabled</td>
+        <td>Ensures safety for clients & users</td>
+      </tr>
+      <tr>
+        <td>SEO Optimized</td>
+        <td>Search engine ready websites</td>
+        <td>Improves online visibility & leads</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<style>
+.trusted-table {
+  max-width: 1000px;
+  margin: 40px auto;
+  overflow-x: auto;
+}
+
+.trusted-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+
+.trusted-table th, .trusted-table td {
+  border: 1px solid #ddd;
+  padding: 18px;
+  text-align: left;
+  transition: all 0.3s ease;
+}
+
+.trusted-table th {
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  color: #fff;
+  font-weight: 600;
+}
+
+.trusted-table tbody tr:hover {
+  background: var(--hover);
+  color: #fff;
+  transform: scale(1.02);
+}
+
+body.dark .trusted-table th, body.dark .trusted-table td {
+  border-color: #444;
+  color: #eee;
+}
+
+body.dark .trusted-table th {
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+}
+</style>
+
+
+<section id="services">
+  <h2>Services</h2>
+  <div class="services-container">
+    <div class="service-card"><h3>Web Development</h3><p>Responsive websites with clean UI/UX.</p><span class="tag">HTML/CSS/JS</span></div>
+    <div class="service-card"><h3>Digital Marketing</h3><p>Local SEO & Social campaigns.</p><span class="tag">SEO/Ads</span></div>
+    <div class="service-card"><h3>Branding & Design</h3><p>Logo & visual identity for memorable branding.</p><span class="tag">Logo/Design</span></div>
+    <div class="service-card"><h3>E-commerce</h3><p>Secure stores to sell products online.</p><span class="tag">Shopify/WooCommerce</span></div>
+    <div class="service-card"><h3>Maintenance</h3><p>Regular updates & performance checks.</p><span class="tag">Managed</span></div>
+    <div class="service-card"><h3>Analytics</h3><p>Data-driven insights for your business.</p><span class="tag">Reports</span></div>
+  </div>
+</section>
+
+<style>
+.services-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+}
+
+.service-card {
+  flex: 1 1 250px;
+  background: var(--card-bg);
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  transition: all 0.4s ease;
+  text-align: center;
+  cursor: pointer;
+}
+
+body.dark .service-card {
+  background: var(--dark-card-bg);
+  color: #e0c517;
+}
+
+.service-card:hover {
+  transform: translateY(-10px) scale(1.05);
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.service-card.selected {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  transform: scale(1.05);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+}
+
+.service-card h3 {
+  margin-bottom: 10px;
+  font-size: 20px;
+}
+
+.service-card p {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.tag {
+  display: inline-block;
+  margin-top: 10px;
+  background: var(--accent);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.social-links {
+  display: flex;
+  gap: 20px; /* space between icons */
+  margin-top: 10px;
+  align-items: center;
+}
+
+.social-links a {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  font-weight: 500;
+  color: #222;
+  transition: transform 0.3s ease;
+}
+
+.social-links a:hover {
+  transform: scale(1.1);
+}
+
+/* Uniform size for all icons */
+.social-icon {
+  width: 40px;   /* fixed width */
+  height: 40px;  /* fixed height */
+  margin-right: 10px; /* space between icon and text */
+}
+
+</style>
+
+
+
+<section id="stats" class="stats-section">
+<h2>Achievements</h2>
+<div class="stats-container">
+<div class="stat-box"><div class="stat-number" data-target="50">0</div><div>Clients Served</div></div>
+<div class="stat-box"><div class="stat-number" data-target="40">0</div><div>Projects Completed</div></div>
+<div class="stat-box"><div class="stat-number" data-target="95">0</div><div>Satisfaction Rate (%)</div></div>
+</div>
+</section>
+
+
+
+<section id="portfolio-video">
+  <div class="container">
+    <div class="video-card">
+      <!-- Video wrapper -->
+      <div class="video-wrapper">
+        <video id="portfolioVid" poster="assets/videos/portfolio.mp4.mp4" preload="metadata">
+          <source src="assets/videos/portfolio.mp4.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+
+      <!-- Overlay content inside container -->
+      <div class="video-content">
+        <h2>🎬 My Portfolio Reel</h2>
+        <p>See my projects in action — responsive websites, e-commerce, and more!</p>
+        <div class="btn-group">
+          <button id="playBtn" class="btn">▶ Play Video</button>
+          <button id="fullscreenBtn" class="btn">⛶ Fullscreen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<style>
+ /* Portfolio Video Section */
+#portfolio-video {
+  padding: 60px 20px;
+  background-color: #f5f5f5;
+  font-family: 'Poppins', sans-serif;
+  color: #111;
+}
+
+#portfolio-video .container {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+}
+
+/* Video Card */
+.video-card {
+  width: 100%;
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Video Wrapper */
+.video-wrapper {
+  width: 100%;
+  position: relative;
+  padding-top: 56.25%; /* 16:9 ratio */
+  overflow: hidden;
+  border-radius: 15px;
+  margin-bottom: 20px;
+}
+
+.video-wrapper video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 15px;
+  background-color: #000;
+  display: block;
+}
+
+/* Content inside card */
+.video-content {
+  text-align: center;
+}
+
+.video-content h2 {
+  font-size: 1.8rem;
+  color: #007bff;
+  margin-bottom: 10px;
+}
+
+.video-content p {
+  font-size: 1rem;
+  margin-bottom: 15px;
+  color: #111;
+}
+
+/* Buttons */
+.btn-group {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  background: #25D366;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .video-content h2 {
+    font-size: 1.5rem;
+  }
+  .video-content p {
+    font-size: 0.9rem;
+  }
+  .btn {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
+}
+
+</style>
+
+
+
+<section id="portfolio">
+  <h2>Portfolio</h2>
+  <div class="portfolio-wrapper">
+    <div class="portfolio-container">
+      
+      <!-- Project 1 -->
+      <div class="portfolio-item">
+        <img src="https://images.unsplash.com/photo-1525610553991-2bede1a236e2?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170" alt="Restaurant Website">
+
+        <div class="proj-info">
+          <h4>Restaurant Website</h4>
+          <p>Responsive, menu & reservation form.</p>
+          <div class="project-tags">
+            <span class="project-tag">HTML</span>
+            <span class="project-tag">CSS</span>
+            <span class="project-tag">JS</span>
+          </div>
+          <button onclick="window.open('https://68edf42563ad657b8f3ca181--gorgeous-alpaca-6a5502.netlify.app/')" class="view-btn">View Project</button>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="portfolio-item">
+        <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1169">
+        <div class="proj-info">
+          <h4>Salon Website</h4>
+          <p>Booking & gallery included.</p>
+          <div class="project-tags">
+            <span class="project-tag">React</span>
+            <span class="project-tag">CSS</span>
+          </div>
+          <button onclick="window.open('https://68ef56683b20ae943893fde0--gentle-arithmetic-182d7a.netlify.app/')" class="view-btn">View Project</button>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="portfolio-item">
+        <img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fGNhZmV8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=600">
+        <div class="proj-info">
+          <h4>Cafe Website</h4>
+          <p>Menu & contact integration.</p>
+          <div class="project-tags">
+            <span class="project-tag">HTML</span>
+            <span class="project-tag">JS</span>
+          </div>
+          <button onclick="window.open('https://68ef57dd1167728cf3547377--lustrous-figolla-374222.netlify.app/')" class="view-btn">View Project</button>
+        </div>
+      </div>
+
+      <!-- Project 4 -->
+      <div class="portfolio-item">
+        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170">
+        <div class="proj-info">
+          <h4>Gym Website</h4>
+          <p><p>Check our daily schedule and choose classes tailored for men, women, or mixed sessions.</p>
+          <div class="project-tags">
+            <span class="project-tag">React</span>
+            <span class="project-tag">CSS</span>
+          </div>
+          <button onclick="window.open('https://68ef5429efb9897daa47323e--extraordinary-pegasus-6bf6d7.netlify.app/')" class="view-btn">View Project</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<style>
+.portfolio-item { position: relative; overflow: hidden; }
+.proj-info { padding: 15px; text-align: center; }
+.view-btn {
+  margin-top: 10px;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 6px;
+  background: #2575fc;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.view-btn:hover { background: #6a11cb; transform: translateY(-3px); }
+</style>
+
+
+<section id="why">
+  <h2>Why Choose Us</h2>
+  <div class="why-container">
+    <div class="why-card"><h4>Modern Designs</h4><p>Professional & mobile-friendly websites.</p></div>
+    <div class="why-card"><h4>Client-Focused</h4><p>Your business needs are our priority.</p></div>
+    <div class="why-card"><h4>Affordable Pricing</h4><p>High-quality work without breaking the bank.</p></div>
+    <div class="why-card"><h4>Reliable Support</h4><p>Ongoing maintenance & guidance.</p></div>
+    <div class="why-card"><h4>SEO Optimized</h4><p>Boost your online visibility.</p></div>
+    <div class="why-card"><h4>Trusted Experts</h4><p>Years of experience in web solutions.</p></div>
+    <div class="why-card"><h4>Custom UI/UX</h4><p>Unique design for each client.</p></div>
+    <div class="why-card"><h4>Secure Websites</h4><p>Safe & reliable for your customers.</p></div>
+    <!-- New Cards -->
+    <div class="why-card"><h4>Fast Loading</h4><p>Optimized performance for better user experience.</p></div>
+    <div class="why-card"><h4>Cross-Browser</h4><p>Websites work smoothly on all browsers.</p></div>
+    <div class="why-card"><h4>Mobile-First</h4><p>Designed primarily for mobile, then scaled up.</p></div>
+    <div class="why-card"><h4>Analytics Ready</h4><p>Track website performance & user behavior.</p></div>
+  </div>
+</section>
+
+<style>
+.why-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.why-card {
+  background: var(--card-bg);
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  transition: all 0.4s ease;
+  text-align: center;
+  cursor: pointer;
+}
+
+body.dark .why-card {
+  background: var(--dark-card-bg);
+  color: #eee;
+}
+
+.why-card:hover {
+  transform: translateY(-10px) scale(1.05);
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.why-card h4 {
+  margin-bottom: 10px;
+  font-size: 20px;
+}
+
+.why-card p {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+
+</style>
+
+
+<section id="testimonials">
+<h2>Testimonials</h2>
+<div class="testimonial-container">
+<div class="testimonial-card"><img src="https://randomuser.me/api/portraits/men/1.jpg"><p>“Chandan built our website with amazing design and functionality!”</p><strong>- Rohan Sharma</strong></div>
+<div class="testimonial-card"><img src="https://randomuser.me/api/portraits/women/2.jpg"><p>“Professional, timely, and creative solutions.”</p><strong>- Neha Pandey</strong></div>
+<div class="testimonial-card"><img src="https://randomuser.me/api/portraits/men/5.jpg"><p>“Modern design and great support.”</p><strong>- Mr.Shoheb</strong></div>
+<div class="testimonial-card"><img src="https://randomuser.me/api/portraits/men/7.jpg"><p>“Creative & responsive design.”</p><strong>- Gaurabh</strong></div>
+<div class="testimonial-card"><img src="https://randomuser.me/api/portraits/women/8.jpg"><p>“Our e-commerce sales doubled after redesign.”</p><strong>- Sneha Das</strong></div>
+<div class="testimonial-card"><img src="https://randomuser.me/api/portraits/men/9.jpg"><p>“Reliable and trustworthy service.”</p><strong>- Raunak Mehta</strong></div>
+</div>
+</section>
+
+<section id="faq">
+<h2>FAQ</h2>
+<div class="faq-container">
+<div class="faq-item">How long does a website take?<p>Usually 2–4 weeks depending on complexity.</p></div>
+<div class="faq-item">Do you provide maintenance?<p>Yes, ongoing support & updates included.</p></div>
+<div class="faq-item">Can I update my content?<p>Yes, CMS options or direct edits possible.</p></div>
+<div class="faq-item">Do you provide SEO?<p>Yes, basic SEO included with all packages.</p></div>
+<div class="faq-item">Can you build e-commerce sites?<p>Absolutely, including payment integration.</p></div>
+<div class="faq-item">Do you design logos?<p>Yes, logo & branding services available.</p></div>
+<div class="faq-item">Is my website secure?<p>All websites are SSL & HTTPS enabled.</p></div>
+<div class="faq-item">Do you provide analytics?<p>Yes, Google Analytics setup included.</p></div>
+<div class="faq-item">Do you offer support after launch?<p>Yes, 3 months support included with pro package.</p></div>
+<div class="faq-item">Can you redesign existing websites?<p>Yes, we offer complete redesign services.</p></div>
+</div>
+</section>
+
+<section id="booking">
+  <h2>Book a Service</h2>
+  <form class="booking-form" action="" method="POST">
+    <input type="text" name="name" placeholder="Full Name" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <input type="tel" name="phone" placeholder="Phone Number" required>
+    
+    <label for="booking-date">Select Date:</label>
+    <input type="date" id="booking-date" name="date" required>
+    
+    <label for="booking-time">Select Time:</label>
+    <input type="time" id="booking-time" name="time" required>
+    
+    <textarea rows="5" name="message" placeholder="Your Requirements / Message" required></textarea>
+    
+    <button type="submit">Book Now</button>
+  </form>
+</section>
+
+
+<style>
+#booking h2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+#booking .booking-form {
+  max-width: 700px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+#booking .booking-form input,
+#booking .booking-form textarea,
+#booking .booking-form label {
+  width: 100%;
+  font-size: 16px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  transition: all var(--transition);
+}
+#booking .booking-form input:focus,
+#booking .booking-form textarea:focus {
+  border-color: var(--primary);
+  outline: none;
+}
+#booking .booking-form button {
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+#booking .booking-form button:hover {
+  background: var(--hover);
+}
+body.dark #booking .booking-form input,
+body.dark #booking .booking-form textarea,
+body.dark #booking .booking-form label {
+  background: var(--dark-card-bg);
+  color: #eee;
+  border: 1px solid #444;
+}
+
+
+</style>
+
+
+<section id="contact">
+  <h2>Contact Me</h2>
+  <form class="contact-form" action="https://formspree.io/f/mjkajpdn" method="POST">
+    <input type="text" name="name" placeholder="Full Name" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <textarea name="message" rows="5" placeholder="Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<style>
+  /* Chatbot Toggle Button */
+.chatbot-toggle {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: #25D366;
+  color: #fff;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 16px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  z-index: 1000;
+  transition: transform 0.3s ease;
+}
+.chatbot-toggle:hover {
+  transform: translateY(-3px);
+}
+
+/* Chatbot Window */
+#chatbot-window {
+  display: none;
+  position: fixed;
+  bottom: 80px;
+  right: 25px;
+  z-index: 999;
+}
+
+/* Chatbot Card */
+#chatbot {
+  width: 300px;
+  max-height: 400px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Header */
+#chatbot-header {
+  background: #007bff;
+  color: #fff;
+  padding: 12px;
+  font-weight: 600;
+  cursor: grab;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Close button */
+#chatbot-close {
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* Messages */
+#chatbot-messages {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  background: #f5f5f5;
+}
+
+/* Individual messages */
+.message {
+  margin-bottom: 10px;
+  padding: 8px 12px;
+  border-radius: 15px;
+  max-width: 85%;
+  word-wrap: break-word;
+}
+.user-message {
+  background: #25D366;
+  color: #fff;
+  align-self: flex-end;
+}
+.bot-message {
+  background: #e0e0e0;
+  color: #111;
+  align-self: flex-start;
+}
+
+/* Typing Indicator */
+#chatbot-typing {
+  display: none;
+  padding: 5px 10px;
+  font-style: italic;
+  color: #555;
+}
+
+/* Input */
+#chatbot-input {
+  border: none;
+  border-top: 1px solid #ddd;
+  padding: 10px;
+  width: calc(100% - 20px);
+  outline: none;
+}
+
+/* Hire Me Button */
+#chatbot-hire {
+  background: #25D366;
+  color: #fff;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  border-radius: 0 0 20px 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+#chatbot-hire:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  #chatbot {
+    width: 90vw;
+    max-height: 70vh;
+  }
+}
+
+
+</style>
+
+
+<footer>
+  <h3>&copy; 2025 C-Square Web. All rights reserved.</h3>
+  <div class="social-links">
+    <a href="https://www.linkedin.com/in/chandan-kumar-6156812b5/" target="_blank">
+      <!-- LinkedIn SVG -->
+      <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path fill="#0A66C2" d="M22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46C23.21 24 24 23.23 24 22.28V1.72C24 .77 23.21 0 22.23 0zM7.12 20.45H3.56V9h3.56v11.45zM5.34 7.53a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM20.45 20.45h-3.55v-5.57c0-1.33-.03-3.05-1.86-3.05-1.86 0-2.14 1.45-2.14 2.95v5.67h-3.56V9h3.42v1.56h.05c.48-.91 1.66-1.87 3.42-1.87 3.65 0 4.32 2.4 4.32 5.52v6.21z"/>
+      </svg>
+    </a>
+
+    <a href="https://www.instagram.com/chandan_developer?igsh=NDRncDRmY2hobnRj" target="_blank">
+      <!-- Instagram SVG -->
+      <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <linearGradient id="instaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f58529"/>
+          <stop offset="50%" stop-color="#dd2a7b"/>
+          <stop offset="100%" stop-color="#8134af"/>
+        </linearGradient>
+        <path fill="url(#instaGrad)" d="M12 2.2c3.2 0 3.584.012 4.85.07 1.17.055 1.97.24 2.43.405a4.92 4.92 0 011.75 1.012 4.922 4.922 0 011.012 1.75c.165.46.35 1.26.405 2.43.058 1.266.07 1.65.07 4.85s-.012 3.584-.07 4.85c-.055 1.17-.24 1.97-.405 2.43a4.922 4.922 0 01-1.012 1.75 4.92 4.92 0 01-1.75 1.012c-.46.165-1.26.35-2.43.405-1.266.058-1.65.07-4.85.07s-3.584-.012-4.85-.07c-1.17-.055-1.97-.24-2.43-.405a4.92 4.92 0 01-1.75-1.012 4.922 4.922 0 01-1.012-1.75c-.165-.46-.35-1.26-.405-2.43-.058-1.266-.07-1.65-.07-4.85s.012-3.584.07-4.85c.055-1.17.24-1.97.405-2.43a4.92 4.92 0 011.012-1.75 4.922 4.922 0 011.75-1.012c.46-.165 1.26-.35 2.43-.405C8.416 2.212 8.8 2.2 12 2.2zm0-2.2C8.735 0 8.332.014 7.052.072 5.75.13 4.678.346 3.82.7 2.86 1.1 2.095 1.595 1.34 2.35.585 3.105.09 3.87-.31 4.83c-.354.857-.57 1.93-.628 3.232C-1.014 8.332-1 8.735-1 12c0 3.265.014 3.668.072 4.948.058 1.302.274 2.375.628 3.232.4.96.895 1.725 1.65 2.48.755.755 1.52 1.25 2.48 1.65.857.354 1.93.57 3.232.628 1.28.058 1.683.072 4.948.072s3.668-.014 4.948-.072c1.302-.058 2.375-.274 3.232-.628.96-.4 1.725-.895 2.48-1.65.755-.755 1.25-1.52 1.65-2.48.354-.857.57-1.93.628-3.232.058-1.28.072-1.683.072-4.948s-.014-3.668-.072-4.948c-.058-1.302-.274-2.375-.628-3.232-.4-.96-.895-1.725-1.65-2.48-.755-.755-1.52-1.25-2.48-1.65C19.375.346 18.302.13 17 .072 15.72.014 15.317 0 12 0z"/>
+        <circle fill="url(#instaGrad)" cx="12" cy="12" r="3.2"/>
+        <circle fill="url(#instaGrad)" cx="18.4" cy="5.6" r="1.44"/>
+      </svg>
+    </a>
+
+    <a href="https://wa.me/9031379801" target="_blank">
+      <!-- WhatsApp SVG -->
+      <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.031-.967-.273-.099-.472-.149-.671.15-.198.297-.767.967-.94 1.164-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.655-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.149-.671-1.611-.918-2.203-.242-.579-.487-.501-.671-.51l-.573-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.413-.074-.124-.272-.198-.571-.347z"/>
+        <path fill="#25D366" d="M12 .002C5.371.002 0 5.373 0 12c0 2.115.552 4.088 1.512 5.802L0 24l6.375-1.66C8.177 23.448 10.148 24 12 24c6.629 0 12-5.371 12-12S18.629.002 12 .002zm0 22c-1.852 0-3.823-.553-5.374-1.5l-.383-.226-3.779.983.994-3.677-.257-.389C1.579 16.053 1 14.096 1 12 1 6.486 6.486 1 12 1s11 5.486 11 11-5.486 11-11 11z"/>
+      </svg>
+    </a>
+  </div>
+</footer>
+
+
+
+<script>
+
+  const hamburger = document.querySelector('.hamburger');
+const navLinks = document.querySelector('.nav-links');
+
+hamburger.addEventListener('click', () => {
+  navLinks.classList.toggle('active');
+});
+
+const video = document.getElementById('portfolioVid');
+const playBtn = document.getElementById('playBtn');
+const fullscreenBtn = document.getElementById('fullscreenBtn');
+
+// Play/Pause
+playBtn.addEventListener('click', () => {
+  if(video.paused){
+    video.play();
+    playBtn.textContent = '⏸ Pause Video';
+  } else {
+    video.pause();
+    playBtn.textContent = '▶ Play Video';
+  }
+});
+
+// Fullscreen
+fullscreenBtn.addEventListener('click', () => {
+  if(video.requestFullscreen){
+    video.requestFullscreen();
+  } else if(video.webkitRequestFullscreen){
+    video.webkitRequestFullscreen();
+  } else if(video.msRequestFullscreen){
+    video.msRequestFullscreen();
+  }
+});
+
+
+
+// Toggle selection effect for services
+const serviceCards = document.querySelectorAll('.service-card');
+serviceCards.forEach(card => {
+  card.addEventListener('click', () => {
+    card.classList.toggle('selected');
+  });
+});
+
+
+
+// Theme toggle
+document.getElementById('themeToggle').addEventListener('click',()=>document.body.classList.toggle('dark'));
+
+// Scroll animation for testimonials
+const testimonialCards=document.querySelectorAll('.testimonial-card');
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting) entry.target.classList.add('visible');
+  });
+},{threshold:0.3});
+testimonialCards.forEach(card=>observer.observe(card));
+
+// Counter
+const counters=document.querySelectorAll('.stat-number');
+counters.forEach(counter=>{
+  const updateCount=()=>{
+    const target=+counter.getAttribute('data-target');
+    const count=+counter.innerText;
+    const increment=target/100;
+    if(count<target){counter.innerText=Math.ceil(count+increment);setTimeout(updateCount,20);}
+    else counter.innerText=target;
+  };
+  updateCount();
+});
+
+// FAQ toggle
+const faqs=document.querySelectorAll('.faq-item');
+faqs.forEach(faq=>faq.addEventListener('click',()=>faq.classList.toggle('active')));
+
+
+
+
+ document.addEventListener('DOMContentLoaded', () => {
+  const toggleBtn = document.getElementById('chatbot-toggle');
+  const chatbotWindow = document.getElementById('chatbot-window');
+  const chatbotClose = document.getElementById('chatbot-close');
+  const chatbotMessages = document.getElementById('chatbot-messages');
+  const chatbotInput = document.getElementById('chatbot-input');
+  const chatbotTyping = document.getElementById('chatbot-typing');
+  const chatbotHire = document.getElementById('chatbot-hire');
+
+  // Toggle
+  toggleBtn.addEventListener('click', ()=>{ chatbotWindow.style.display='flex'; });
+  chatbotClose.addEventListener('click', ()=>{ chatbotWindow.style.display='none'; });
+  chatbotHire.addEventListener('click', ()=>{ window.open('https://wa.me/9031379801','_blank'); });
+
+  // Responses
+  const greetings = ["hi","hello","hey","hii","good morning","good afternoon","good evening"];
+  const greetingsResp = ["Hello! 👋 How can I help you today?", "Hi there! 😊 How’s it going?", "Hey! 👨‍💻 Need help with your website?"];
+
+  const smallTalk = { "how are you": "I'm great! 😄 How about you?", "what's up":"Just helping people build amazing websites! 🚀" };
+
+  const personalInfo = { "your name":"I am  Chandan 🤖, virtual assistant!", "who are you":"I am  Chandan 🤖, helping clients connect with Chandan Kumar!", "what do you do":"I help businesses grow online with websites, e-commerce, SEO & marketing! 🌐💼" };
+
+  const serviceKeywords = { "web":"I create custom websites! 💻 Contact: https://wa.me/9031379801", "seo":"I provide SEO services 📈. Contact: https://wa.me/9031379801", "e-commerce":"I build e-commerce stores 🛍️. WhatsApp: https://wa.me/9031379801" };
+
+  const faq = { "how much do you charge":"Depends on project 💰. Contact: https://wa.me/9031379801", "how long does it take":"1–2 weeks for a basic website ⏱️", "can you redesign my website":"Yes! I can redesign it modern & responsive ✨" };
+
+  function appendMessage(sender,text){
+    const msg = document.createElement('div');
+    msg.classList.add('message', sender==='user' ? 'user-message' : 'bot-message');
+    msg.innerHTML = text;
+    chatbotMessages.appendChild(msg);
+    chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+  }
+
+  function getBotResponse(input){
+    const text = input.toLowerCase();
+    // Greeting
+    if(greetings.includes(text)) return greetingsResp[Math.floor(Math.random()*greetingsResp.length)];
+    // Small Talk
+    for(let key in smallTalk) if(text.includes(key)) return smallTalk[key];
+    // Personal Info
+    for(let key in personalInfo) if(text.includes(key)) return personalInfo[key];
+    // FAQ
+    for(let key in faq) if(text.includes(key)) return faq[key];
+    // Services
+    for(let key in serviceKeywords) if(text.includes(key)) return serviceKeywords[key];
+    // Suggestions fallback
+    const suggestions = [
+      "Check my portfolio: https://your-portfolio-link",
+      "Reach me on WhatsApp: https://wa.me/9031379801",
+      "Ask about web, SEO, e-commerce or maintenance! 🌐🛍️🔧"
+    ];
+    return suggestions[Math.floor(Math.random()*suggestions.length)];
+  }
+
+  chatbotInput.addEventListener('keypress',(e)=>{
+    if(e.key==='Enter' && chatbotInput.value.trim()!==''){
+      const userText = chatbotInput.value.trim();
+
+      // Clear previous messages for fresh chat
+      chatbotMessages.innerHTML = '';
+
+      // Append user message
+      appendMessage('user', userText);
+      chatbotInput.value = '';
+
+      // Show typing indicator
+      chatbotTyping.style.display = 'block';
+
+      setTimeout(()=>{
+        const botReply = getBotResponse(userText);
+        appendMessage('bot', botReply);
+        chatbotTyping.style.display = 'none';
+      }, 800 + Math.random()*500);
+    }
+  });
+});
+
+</script>
+
+
+
+<!-- Chatbot Toggle Button -->
+<button id="chatbot-toggle" class="chatbot-toggle">💬 Chat with Us</button>
+
+<!-- Chatbot Window -->
+<div id="chatbot-window">
+  <div id="chatbot">
+    <div id="chatbot-header">💻 Chat with  Chandan <span id="chatbot-close">✖</span></div>
+    <div id="chatbot-messages"></div>
+    <div id="chatbot-typing">AI Chandan is typing...</div>
+    <input type="text" id="chatbot-input" placeholder="Type your message..." />
+    <button id="chatbot-hire" class="btn">📞 Hire Me Now</button>
+  </div>
+</div>
+
+
+</body>
+</html>
